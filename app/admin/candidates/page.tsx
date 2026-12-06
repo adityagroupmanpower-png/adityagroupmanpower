@@ -22,6 +22,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
+const OFFICE_MAPS_URL = "https://maps.app.goo.gl/MYmJ2LE1NoifzQCj7";
+
 function CandidatesContent() {
   const searchParams = useSearchParams();
   const typeParam = searchParams.get("type"); // "paid" | "unpaid" | null
@@ -338,7 +340,8 @@ We are pleased to confirm that your payment has been successfully received. Welc
 
 \u{2B50} *We Value Your Feedback*
 We would love to hear about your experience with Aditya Group Manpower.
-\u{1F449} [View Our Location: https://g.co/kgs/fZ2bX86]
+\u{1F449} Find us on Google Maps
+${OFFICE_MAPS_URL}
 
 Thank you for choosing us! \u{1F91D}
 
@@ -484,7 +487,8 @@ We are pleased to inform you that your profile has been processed successfully. 
 \u{26A0}\u{FE0F} *Important Note:* Once the payment is completed, kindly reply to this message with a *screenshot of the payment receipt* for confirmation.
 
 \u{2B50} *We Value Your Feedback*
-\u{1F449} [View Our Location: https://g.co/kgs/fZ2bX86]
+\u{1F449} Find us on Google Maps
+${OFFICE_MAPS_URL}
 
 Thank you! \u{1F91D}
 
@@ -543,7 +547,8 @@ We are pleased to confirm that your online payment has been successfully receive
 
 \u{2B50} *We Value Your Feedback*
 We would love to hear about your experience with Aditya Group Manpower.
-\u{1F449} [View Our Location: https://g.co/kgs/fZ2bX86]
+\u{1F449} Find us on Google Maps
+${OFFICE_MAPS_URL}
 
 Thank you for choosing us! \u{1F91D}
 
