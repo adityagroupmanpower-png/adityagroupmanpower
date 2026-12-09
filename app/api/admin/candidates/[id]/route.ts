@@ -2,6 +2,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/require-admin";
+import { markCandidatePaid } from "@/lib/mark-candidate-paid";
+
+export function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  return markCandidatePaid(request, params);
+}
 
 export async function GET(
   request: NextRequest,

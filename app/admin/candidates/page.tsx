@@ -300,12 +300,12 @@ function CandidatesContent() {
 
     setProcessingCashId(id);
     try {
-      const response = await fetch(`/api/admin/candidates/${id}/mark-paid`, {
+      const response = await fetch(`/api/admin/candidates/${id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ amount }),
+        body: JSON.stringify({ amount, mode: "CASH" }),
       });
 
       let result;
@@ -319,38 +319,10 @@ function CandidatesContent() {
 
       if (response.ok && result.success) {
         await loadCandidates();
-        toast.success("Candidate marked as paid via Cash.");
-
-        if (result.receiptDetails) {
-          const rd = result.receiptDetails;
-          const waText = `\u{1F9FE} *OFFICIAL PAYMENT RECEIPT* \u{1F9FE}
-━━━━━━━━━━━━━━━━━━━━━
-Dear *${rd.candidateName}*,
-
-We are pleased to confirm that your payment has been successfully received. Welcome to our Premium Candidate service! \u{1F389}
-
-*Payment Details:*
-\u{25AA}\u{FE0F} *Amount Paid:* ₹${rd.amount}
-\u{25AA}\u{FE0F} *Payment Mode:* Cash \u{1F4B5}
-\u{25AA}\u{FE0F} *Receipt ID:* ${rd.receiptNumber}
-\u{25AA}\u{FE0F} *Date:* ${rd.dateStr}
-\u{25AA}\u{FE0F} *Service:* Premium Candidate
-
-\u{2705} Your Premium Candidate service is now *Active*.
-
-\u{2B50} *We Value Your Feedback*
-We would love to hear about your experience with Aditya Group Manpower.
-\u{1F449} Find us on Google Maps
-${OFFICE_MAPS_URL}
-
-Thank you for choosing us! \u{1F91D}
-
-*Warm Regards,*
-*Aditya Group Manpower*
-_Manpower & Placement Services_
-━━━━━━━━━━━━━━━━━━━━━`;
-
-          window.open(`https://wa.me/91${rd.phone}?text=${encodeURIComponent(waText)}`, "_blank");
+        if (result.receiptEmailSent) {
+          toast.success("Cash payment saved. PDF receipt emailed.");
+        } else {
+          toast.warning("Cash payment saved, but the PDF receipt email failed.");
         }
       } else {
         toast.error(result.message || "Unable to update payment.");
@@ -507,12 +479,12 @@ _Manpower & Placement Services_
   const confirmOnlinePayment = async (id: string, amountToConfirm: number) => {
     setConfirmingPayment(id);
     try {
-      const response = await fetch(`/api/admin/candidates/${id}/mark-paid-online`, {
+      const response = await fetch(`/api/admin/candidates/${id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ amount: amountToConfirm }),
+        body: JSON.stringify({ amount: amountToConfirm, mode: "ONLINE" }),
       });
 
       let result;
@@ -526,38 +498,10 @@ _Manpower & Placement Services_
 
       if (response.ok && result.success) {
         await loadCandidates();
-        toast.success("Candidate marked as paid via Online.");
-
-        if (result.receiptDetails) {
-          const rd = result.receiptDetails;
-          const waText = `\u{1F9FE} *OFFICIAL ONLINE PAYMENT RECEIPT* \u{1F9FE}
-━━━━━━━━━━━━━━━━━━━━━
-Dear *${rd.candidateName}*,
-
-We are pleased to confirm that your online payment has been successfully received. Welcome to our Premium Candidate service! \u{1F389}
-
-*Payment Details:*
-\u{25AA}\u{FE0F} *Amount Paid:* ₹${rd.amount}
-\u{25AA}\u{FE0F} *Payment Mode:* Online \u{1F4B3}
-\u{25AA}\u{FE0F} *Receipt ID:* ${rd.receiptNumber}
-\u{25AA}\u{FE0F} *Date:* ${rd.dateStr}
-\u{25AA}\u{FE0F} *Service:* Premium Candidate
-
-\u{2705} Your Premium Candidate service is now *Active*.
-
-\u{2B50} *We Value Your Feedback*
-We would love to hear about your experience with Aditya Group Manpower.
-\u{1F449} Find us on Google Maps
-${OFFICE_MAPS_URL}
-
-Thank you for choosing us! \u{1F91D}
-
-*Warm Regards,*
-*Aditya Group Manpower*
-_Manpower & Placement Services_
-━━━━━━━━━━━━━━━━━━━━━`;
-
-          window.open(`https://wa.me/91${rd.phone}?text=${encodeURIComponent(waText)}`, "_blank");
+        if (result.receiptEmailSent) {
+          toast.success("Online payment saved. PDF receipt emailed.");
+        } else {
+          toast.warning("Online payment saved, but the PDF receipt email failed.");
         }
       } else {
         toast.error(result.message || "Unable to confirm online payment.");
