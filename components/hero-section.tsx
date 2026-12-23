@@ -44,16 +44,14 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden bg-[#fafaf8] pt-24 dark:bg-zinc-950 sm:pt-28"
+      className="relative isolate overflow-hidden bg-[#fdfdff] pt-24 dark:bg-zinc-950 sm:pt-28"
     >
       {/* Background decoration */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -left-32 -top-28 h-64 w-64 rounded-full bg-emerald-200/25 blur-3xl sm:h-80 sm:w-80 dark:bg-emerald-500/5" />
-
-        <div className="absolute -right-32 top-32 h-80 w-80 rounded-full bg-zinc-200/40 blur-3xl sm:h-96 sm:w-96 dark:bg-white/[0.025]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_5%,#dce8ff_0%,transparent_58%),radial-gradient(ellipse_at_95%_38%,#eee2ff_0%,transparent_55%),radial-gradient(ellipse_at_64%_95%,#dcf8ef_0%,transparent_55%)] dark:bg-[radial-gradient(ellipse_at_12%_5%,#172548_0%,transparent_58%),radial-gradient(ellipse_at_95%_38%,#281b3c_0%,transparent_55%),radial-gradient(ellipse_at_64%_95%,#102c29_0%,transparent_55%)]" />
 
         <div className="absolute inset-x-0 top-0 h-px bg-zinc-200/70 dark:bg-white/10" />
       </div>
@@ -64,7 +62,7 @@ export function HeroSection() {
               LEFT SIDE
           ====================================================== */}
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 sm:text-sm">
+            <p className="text-xs font-medium text-indigo-700 dark:text-indigo-300 sm:text-sm">
               For job seekers
             </p>
 
@@ -88,7 +86,7 @@ export function HeroSection() {
             >
               Find the job.
               <br />
-              <span className="text-zinc-500 dark:text-zinc-500">
+              <span className="bg-linear-to-r from-blue-700 via-violet-700 to-teal-700 bg-clip-text text-transparent dark:from-blue-300 dark:via-violet-300 dark:to-teal-300">
                 Build the career.
               </span>
             </h1>
@@ -112,27 +110,27 @@ export function HeroSection() {
                   justify-center
                   gap-2
                   rounded-xl
-                  bg-emerald-600
+                  bg-linear-to-r
+                  from-blue-700
+                  via-violet-700
+                  to-teal-700
                   px-5
                   text-xs
                   font-semibold
                   text-white
-                  shadow-[0_10px_25px_-12px_rgba(16,185,129,0.45)]
+                  shadow-[0_10px_25px_-12px_rgba(79,70,229,0.5)]
                   transition-all
                   duration-300
                   hover:-translate-y-0.5
-                  hover:bg-emerald-700
+                  hover:brightness-110
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-emerald-600
+                  focus-visible:ring-violet-600
                   focus-visible:ring-offset-2
                   sm:h-12
                   sm:w-auto
                   sm:px-6
                   sm:text-sm
-                  dark:bg-emerald-500
-                  dark:text-zinc-950
-                  dark:hover:bg-emerald-400
                   dark:focus-visible:ring-offset-zinc-950
                 "
               >
@@ -144,7 +142,7 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="/login"
+                href="/jobs"
                 className="
                   inline-flex
                   h-11
@@ -283,7 +281,7 @@ export function HeroSection() {
 
                       <span
                         className={`relative z-10 mb-5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${isActive
-                            ? "border-emerald-600 bg-emerald-600 text-white"
+                            ? "border-transparent bg-linear-to-br from-blue-700 to-violet-700 text-white"
                             : "border-zinc-200 bg-white text-zinc-400 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-500"
                           }`}
                       >
@@ -339,7 +337,7 @@ export function HeroSection() {
               >
                 <span className="truncate">Start your profile</span>
 
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:h-7 sm:w-7">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-blue-700 to-violet-700 text-white transition-transform duration-300 group-hover:translate-x-0.5 sm:h-7 sm:w-7">
                   <ArrowRight size={12} />
                 </span>
               </Link>

@@ -8,6 +8,7 @@ import { ArrowRight, LogIn, LogOut, Menu, Moon, Sun, UserRound, X, Building2 } f
 import type { StoredUser } from "@/lib/app-types";
 
 const navLinks = [
+  { label: "Jobs", href: "/jobs", section: "jobs" },
   { label: "Home", href: "/#home", section: "home" },
   { label: "About", href: "/#how-it-works", section: "how-it-works" },
   { label: "Companies", href: "/#companies", section: "companies" },
@@ -167,7 +168,7 @@ export function SiteNavbar() {
       {/* Navbar */}
       <header className="fixed inset-x-0 top-0 z-[100]">
         <div className="px-3 pt-3 sm:px-5 sm:pt-4 lg:px-7">
-          <nav className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-3 rounded-2xl border border-zinc-800/35 bg-white/95 px-3 py-2.5 shadow-[0_10px_35px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:min-h-[76px] sm:px-5 sm:py-3 dark:border-white/15 dark:bg-zinc-950/95 dark:shadow-black/30">
+          <nav className={`mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-3 rounded-2xl border bg-white/95 px-3 py-2.5 shadow-[0_10px_35px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:min-h-[76px] sm:px-5 sm:py-3 dark:bg-zinc-950/95 dark:shadow-black/30 ${pathname === "/" ? "border-indigo-200 dark:border-indigo-400/25" : "border-zinc-800/35 dark:border-white/15"}`}>
 
             {/* Brand */}
             <Link
@@ -189,7 +190,7 @@ export function SiteNavbar() {
               </div>
 
               <div className="min-w-0">
-                <p className="truncate font-serif text-[20px] font-semibold leading-none tracking-[-0.03em] text-zinc-950 sm:text-[24px] dark:text-white">
+                <p className={`truncate font-serif text-[20px] font-semibold leading-none tracking-[-0.03em] sm:text-[24px] ${pathname === "/" ? "bg-linear-to-r from-blue-700 via-violet-700 to-teal-700 bg-clip-text text-transparent dark:from-blue-300 dark:via-violet-300 dark:to-teal-300" : "text-zinc-950 dark:text-white"}`}>
                   Aditya Group
                 </p>
                 <p className="mt-1 truncate text-[8px] font-medium uppercase leading-none tracking-[0.3em] text-zinc-500 sm:text-[9px] dark:text-zinc-400">
@@ -203,6 +204,7 @@ export function SiteNavbar() {
               {navLinks.map((link) => {
                 const active =
                   pathname === "/" && activeSection === link.section;
+                const homeActive = active && link.section === "home";
 
                 return (
                   <Link
@@ -210,14 +212,16 @@ export function SiteNavbar() {
                     href={link.href}
                     onClick={(event) => handleNavClick(event, link.href)}
                     className={`relative rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all duration-200 xl:px-3.5 xl:text-sm ${
-                      active
+                      homeActive
+                        ? "bg-linear-to-r from-blue-700 via-violet-700 to-teal-700 text-white"
+                        : active
                         ? "text-zinc-950 dark:text-white"
                         : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white"
                     }`}
                   >
                     {link.label}
 
-                    {active && (
+                    {active && !homeActive && (
                       <span className="absolute bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-zinc-950 dark:bg-white" />
                     )}
                   </Link>
